@@ -1,14 +1,12 @@
-# Syntax
-
 In mini_template, tags are surrounded by curly brackets.
 
-## Access a variable
+# Access a variable
 Variables can get accessed by their identifier. Identifiers have to start with a lowercase ASCII letter.
 ```
 {foo}
 ```
 
-### New with Version 0.2.0
+## New with Version 0.2.0
 To access a property of `foo`, you append a `.` followed by the property name.
 ```
 {foo.bar}
@@ -23,7 +21,7 @@ This syntax is only valid if the `dynamic_global_access` flag is enabled. This e
 ```
 {[foo]}
 ```
-## Modifier
+# Modifier
 Modifiers allow you to run additional logic inside your templates.
 ```
 Original : {foo}
@@ -36,7 +34,7 @@ You can give additional parameters by separating them with colons `:`.
 {foo|replace:"H":"h"}
 ```
 
-## Assign
+# Assign
 The syntax for assigning a value is similar to reading it.
 ```
 {foo = "new value of foo"}
@@ -51,7 +49,7 @@ The syntax for assigning a value is similar to reading it.
 {endif}
 ```
 
-## Loop
+# Loop
 ```
 {i = 0}
 {while i < 10}
