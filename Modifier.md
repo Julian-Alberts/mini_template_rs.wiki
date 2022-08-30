@@ -19,7 +19,7 @@ Parameters:
 
 **match**
 
-Match returns the matched part of a string
+Match returns the matched part of a string.
 
 Requires:
 * feature: regex
@@ -63,3 +63,45 @@ Parameters:
 |to|The replacement|String|true|
 |count|How often should `from` be replaced a most. If no value is given, every occurrence will be repalced|usize|false|
 
+# Write your modifiers
+mini_template only ships with a few modifiers. Adding your modifier is easy.
+
+## Using mini_template::macros::fn_as_modifier
+`fn_as_modifier` allows you to register an existing function as a modifier. The function signature must match the original one.
+```rust
+fn_as_modifier!(fn add(a: f64, b: f64) -> f64 => f64::add);
+```
+
+## Using mini_template::macros::create_modifier
+When you want to convert a function into a modifier, you can use `crate_modifier.`
+
+```rust
+#[mini_template::macros::create_modifier]
+fn is_even(num: usize) -> bool {
+    num % 2 == 0
+}
+```
+
+If your modifier can, you must add `returns_result = true`. The error needs to be a String.
+```rust
+#[mini_template::macros::create_modifier(returns_result = true)]
+fn parse(s: &str) -> Result<usize, String> {
+    match s.parse::<usize>() {
+        Ok(s) => Ok(s),
+        Err(_) => Err(format!("Can not convert \"{}\" to usize", s))
+    }
+}
+```
+
+Sometimes you might want to keep your function with its original name. You can achieve this by adding the `modifier_ident` argument.
+```rust
+fn main() {
+    assert!(is_even(12));
+    assert!(is_even_modifier(&Value::Number(12.0), &Vec::default()))
+}
+
+#[mini_template::macros::create_modifier(modifier_ident = "is_even_modifier")]
+fn is_even(num: usize) -> bool {
+    num % 2 == 0
+}
+```
