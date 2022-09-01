@@ -82,7 +82,8 @@ fn is_even(num: usize) -> bool {
 }
 ```
 
-If your modifier can, you must add `returns_result = true`. The error needs to be a String.
+If your modifier can fail, you must a result of type `Result<_, String>`.
+Before 0.2, you must add `returns_result = true`.
 ```rust
 #[mini_template::macros::create_modifier(returns_result = true)]
 fn parse(s: &str) -> Result<usize, String> {
@@ -105,3 +106,15 @@ fn is_even(num: usize) -> bool {
     num % 2 == 0
 }
 ```
+
+## Creating modifiers without macros
+
+If you want to, you can create new macros without any macros. This means that you have to convert to the corresponding types yourself.
+Internally all macros have the following function signature. 
+```rust
+fn my_macro(value: &mini_template::value::Value, attributes: Vec<&mini_template::value::Value>) -> mini_template::modifier::error::Result<Value> {
+    ...
+}
+```
+Value contains the value before the pipe.
+The attributes list contains the colon-separated value list.
